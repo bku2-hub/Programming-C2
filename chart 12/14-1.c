@@ -1,0 +1,20 @@
+#include <stdio.h>
+
+int main(){
+    FILE *filePtr;
+    char filename[] = "example.txt";
+
+    filePtr = fopen(filename, "w");
+
+    if (filePtr == NULL) {
+        printf("파일을 열수 없습니다: %s\n", filename);
+        return 1;
+    }
+
+    fprintf(filePtr, "Hello, world!!!!!!!!\n");
+
+    fclose(filePtr);
+    printf("%s 파일에 데이터 성공적으로 썼습니다.\n", filename);
+
+    return 0;
+}
